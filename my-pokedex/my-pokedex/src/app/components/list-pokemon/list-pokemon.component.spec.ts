@@ -1,4 +1,4 @@
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -15,6 +15,7 @@ import { PokemonService } from 'src/app/services/pokemon.service';
 import { StorageService } from 'src/app/services/storage.service';
 
 import { ListPokemonComponent } from './list-pokemon.component';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('ListPokemonComponent', () => {
   let component: ListPokemonComponent;
@@ -32,11 +33,11 @@ describe('ListPokemonComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ListPokemonComponent],
-      imports: [HttpClientTestingModule, RouterTestingModule, TableModule, ConfirmDialogModule, ToastModule, DialogModule, ButtonModule],
-      providers: [ConfirmationService, MessageService],
-      schemas: [ CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA ]
-    })
+    declarations: [ListPokemonComponent],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    imports: [RouterTestingModule, TableModule, ConfirmDialogModule, ToastModule, DialogModule, ButtonModule],
+    providers: [ConfirmationService, MessageService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+})
       .compileComponents();
   });
 
