@@ -51,3 +51,6 @@ import 'zone.js';  // Included with Angular CLI.
 /***************************************************************************************************
  * APPLICATION IMPORTS
  */
+
+/** Required by @ng-bootstrap/ng-bootstrap */
+import '@angular/localize/init';

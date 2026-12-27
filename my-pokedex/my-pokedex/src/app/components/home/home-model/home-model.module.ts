@@ -1,6 +1,6 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -18,32 +18,25 @@ import { ListPokemonComponent } from '../../list-pokemon/list-pokemon.component'
 import { PersonalComponent } from '../../personal/personal.component';
 import { WishlistComponent } from '../../wishlist/wishlist.component';
 
-@NgModule({
-  declarations: [
-    ListPokemonComponent,
-    PersonalComponent,
-    WishlistComponent
-  ],
-  imports: [
-    CommonModule,
-    HomeModelRoutingModule,
-    HttpClientModule,
-    FormsModule,
-    TableModule,
-    ButtonModule,
-    InputTextModule,
-    DialogModule,
-    CardModule,
-    ConfirmDialogModule,
-    ToastModule,
-    DataViewModule
-  ],
-  exports: [
-    ListPokemonComponent,
-    PersonalComponent,
-    WishlistComponent
-  ],
-  providers: [MessageService, ConfirmationService],
-  schemas: [ CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA ]
-})
+@NgModule({ declarations: [
+        ListPokemonComponent,
+        PersonalComponent,
+        WishlistComponent
+    ],
+    exports: [
+        ListPokemonComponent,
+        PersonalComponent,
+        WishlistComponent
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA], imports: [CommonModule,
+        HomeModelRoutingModule,
+        FormsModule,
+        TableModule,
+        ButtonModule,
+        InputTextModule,
+        DialogModule,
+        CardModule,
+        ConfirmDialogModule,
+        ToastModule,
+        DataViewModule], providers: [MessageService, ConfirmationService, provideHttpClient(withInterceptorsFromDi())] })
 export class HomeModelModule { }

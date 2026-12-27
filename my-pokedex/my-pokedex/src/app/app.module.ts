@@ -7,6 +7,8 @@ import { AppComponent } from './app.component';
 import { BaseAppModule } from './components/base-app/base-app.module';
 import { HomeComponent } from './components/home/home.component';
 import { HomeModelModule } from './components/home/home-model/home-model.module';
+import { providePrimeNG } from 'primeng/config';
+import { PokedexTheme } from './primeng-theme';
 
 @NgModule({
   declarations: [
@@ -20,7 +22,9 @@ import { HomeModelModule } from './components/home/home-model/home-model.module'
     BaseAppModule,
     HomeModelModule
   ],
-  providers: [],
+  providers: [
+    providePrimeNG({ theme: { preset: PokedexTheme, options: { darkModeSelector: false } } }),
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

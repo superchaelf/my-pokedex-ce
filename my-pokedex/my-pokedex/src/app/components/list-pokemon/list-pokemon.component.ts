@@ -1,6 +1,7 @@
 import { AfterContentChecked, ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { ConfirmationService, LazyLoadEvent, MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
+import { TableLazyLoadEvent } from 'primeng/table';
 import { Table } from 'primeng/table';
 import { IPokemonDetail } from 'src/app/models/pokemon-detail/pokemon-detail';
 import { IPokemon, Pokemon } from 'src/app/models/pokemon/pokemon';
@@ -8,9 +9,10 @@ import { PokemonService } from 'src/app/services/pokemon.service';
 import { StorageService } from 'src/app/services/storage.service';
 
 @Component({
-  selector: 'app-list-pokemon',
-  templateUrl: './list-pokemon.component.html',
-  styleUrls: ['./list-pokemon.component.scss']
+    selector: 'app-list-pokemon',
+    templateUrl: './list-pokemon.component.html',
+    styleUrls: ['./list-pokemon.component.scss'],
+    standalone: false
 })
 export class ListPokemonComponent implements OnInit, AfterContentChecked {
   @ViewChild('dt') dt: Table | undefined;
@@ -84,7 +86,7 @@ export class ListPokemonComponent implements OnInit, AfterContentChecked {
 
   }
 
-  loadPokemons(event: LazyLoadEvent) {
+  loadPokemons(event: TableLazyLoadEvent) {
     this.loading = true;
     setTimeout(() => {
       if (this.listPokemons) {

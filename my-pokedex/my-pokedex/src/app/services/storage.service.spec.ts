@@ -10,7 +10,7 @@ describe('StorageService', () => {
     service = TestBed.inject(StorageService);
     let store = {} as any;
     const mockLocalStorage = {
-      getPokemon: (key: string): string => {
+      getPokemon: (key: string): string | null => {
         return key in store ? store[key] : null;
       },
       catchPokemon: (key: string, value: string) => {
