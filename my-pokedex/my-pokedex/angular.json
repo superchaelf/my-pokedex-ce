@@ -72,10 +72,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "my-pokedex:build:production"
+              "buildTarget": "my-pokedex:build:production"
             },
             "development": {
-              "browserTarget": "my-pokedex:build:development"
+              "buildTarget": "my-pokedex:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -83,7 +83,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "my-pokedex:build"
+            "buildTarget": "my-pokedex:build"
           }
         },
         "test": {
