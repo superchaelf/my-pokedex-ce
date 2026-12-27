@@ -9,9 +9,10 @@ import { PokemonService } from 'src/app/services/pokemon.service';
 import { StorageService } from 'src/app/services/storage.service';
 
 @Component({
-  selector: 'app-list-pokemon',
-  templateUrl: './list-pokemon.component.html',
-  styleUrls: ['./list-pokemon.component.scss']
+    selector: 'app-list-pokemon',
+    templateUrl: './list-pokemon.component.html',
+    styleUrls: ['./list-pokemon.component.scss'],
+    standalone: false
 })
 export class ListPokemonComponent implements OnInit, AfterContentChecked {
   @ViewChild('dt') dt: Table | undefined;

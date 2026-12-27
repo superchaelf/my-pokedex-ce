@@ -3,9 +3,10 @@ import { IPokemonDetail } from 'src/app/models/pokemon-detail/pokemon-detail';
 import { StorageService } from 'src/app/services/storage.service';
 
 @Component({
-  selector: 'app-personal',
-  templateUrl: './personal.component.html',
-  styleUrls: ['./personal.component.scss']
+    selector: 'app-personal',
+    templateUrl: './personal.component.html',
+    styleUrls: ['./personal.component.scss'],
+    standalone: false
 })
 export class PersonalComponent implements OnInit {
   pokemons: IPokemonDetail[] = [];
